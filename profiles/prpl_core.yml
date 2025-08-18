@@ -11,7 +11,7 @@ feeds:
 
   - name: feed_prplos
     uri: https://gitlab.com/prpl-foundation/prplos/feeds/feed-prplos.git
-    revision: main@e3944b373aad80c3dee8737c2c8bf7620abac9c0
+    revision: main@d0658ee67ab2346c18d74b176daceb7aca7f899b
 
 additional_packages:
   - feed: packages
@@ -83,6 +83,7 @@ packages:
   - ssh-server
   - tc-tiny
   - time-manager
+  - tr140-storageservice
   - tr181-bridging
   - tr181-button
   - tr181-cpu
