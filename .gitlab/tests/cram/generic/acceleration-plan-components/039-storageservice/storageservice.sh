@@ -57,10 +57,7 @@ if [ "$1" = "create_share" ]; then
 fi
 
 if [ "$1" = "restart_service" ]; then
-	ba-cli StorageService.1.LogicalVolume.*.- >/dev/null 2>/dev/null
-	sleep 2
-	killall -9 tr140-storageservice >/dev/null 2>/dev/null
-	service tr140-storageservice start >/dev/null 2>/dev/null
+	service tr140-storageservice restart >/dev/null 2>/dev/null
 	ubus -t10 wait_for StorageService >/dev/null 2>/dev/null
 fi
 
@@ -72,3 +69,9 @@ if [ "$1" = "check_partitions" ]; then
 	mount | grep '/dev/sda6.*vfat' >/dev/null 2>/dev/null || exit 1
 	mount | grep '/dev/sda7.*exfat' >/dev/null 2>/dev/null || exit 1
 fi
+
+if [ "$1" = "delete_share" ]; then
+	ba-cli StorageService.1.LogicalVolume.1.Folder.*.- >/dev/null || exit 1
+	ba-cli StorageService.1.NetworkServer.SMBEnable=0 >/dev/null || exit 1
+fi
+
