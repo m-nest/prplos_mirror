@@ -16,6 +16,8 @@ PPW-1729, PPW-1731 and PPW-1786:
   /etc/amx/ethernet-manager/ethernet-manager_interface.odl
   /etc/amx/gmap-server/mibs/dhcp.odl
   /etc/amx/prplmesh-process-manager/prplmesh-process-manager_definition.odl
+  /etc/amx/tr140-storageservice/tr140-storageservice_logicalvolume.odl
+  /etc/amx/tr140-storageservice/tr140-storageservice_physicalmedium.odl
   /etc/amx/tr181-cpu/tr181-cpu_definition.odl
   /etc/amx/tr181-usb/tr181-usb_port.odl
 
@@ -24,5 +26,9 @@ PPW-1729, PPW-1731 and PPW-1786:
   /etc/amx/gmap-server/mibs/information.odl
   /etc/amx/gmap-server/mibs/location.odl
   /etc/amx/gmap-server/mibs/mac.odl
+  /etc/amx/tr140-storageservice/tr140-storageservice_definition.odl
+  /etc/amx/tr140-storageservice/tr140-storageservice_logicalvolume.odl
+  /etc/amx/tr140-storageservice/tr140-storageservice_useraccount.odl
+  /etc/amx/tr140-storageservice/tr140-storageservice_usergroup.odl
 
   $ logger -t cram "Backup and restore flags verification test finished"
