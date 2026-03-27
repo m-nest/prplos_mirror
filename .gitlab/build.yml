@@ -30,6 +30,7 @@
       sudo apt-get install --yes --no-install-recommends \
         swig \
         coccinelle \
+        device-tree-compiler \
         libbsd-dev \
         libssl-dev \
         lzop
