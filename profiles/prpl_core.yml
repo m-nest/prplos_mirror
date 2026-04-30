@@ -11,7 +11,7 @@ feeds:
 
   - name: feed_prplos
     uri: https://gitlab.com/prpl-foundation/prplos/feeds/feed-prplos.git
-    revision: feat-416-mr@9b4afb22945a28b4a18b6fa284a4a1b9c377b8ae
+    revision: dev_FEAT-150_main@010e2f975d435a4d0b277b560a2d5ca4b24069d8
 
 additional_packages:
   - feed: packages
@@ -19,6 +19,8 @@ additional_packages:
       - libnl-core
       - libnl-route
       - syslog-ng
+      - strongswan-full
+      - wireguard-tools
 
 packages:
   - acl-manager
@@ -36,6 +38,7 @@ packages:
   - libfwinterface
   - libfwrules
   - libnetmodel
+  - libwireguard
   - lua-amx
   - mod-amxb-ubus
   - mod-ba-cli
@@ -62,6 +65,10 @@ packages:
   - netmodel-ethernet
   - netmodel-ip
   - netmodel-iprouter
+  - netmodel-ipsec
+  - netmodel-gre
+  - netmodel-tuntap
+  - netmodel-wireguard
   - netmodel-logical
   - netmodel-netdev
   - netmodel-optical
@@ -102,6 +109,10 @@ packages:
   - tr181-temperature
   - tr181-usermanagement
   - wifi-sensing
+  - tr181-ipsec
+  - tr181-wireguard
+  - tr181-gre
+  - tr181-tuntap
 
 diffconfig: |
           CONFIG_DEVEL=y
