@@ -5,6 +5,7 @@ Minimal DHCPv4 probe for Cram:
 - Sends DHCPREQUEST using the offered address and server identifier
 - Prints received option tags from final DHCPACK as:
   RECEIVED_TAGS=1,3,6,...
+- Optional debug output can print the PRL sent in DHCPREQUEST
 """
 
 import argparse
@@ -20,6 +21,7 @@ def parse_args():
     parser.add_argument("--iface", required=True, help="Interface used to send/receive DHCP")
     parser.add_argument("--request-options", default="", help="CSV option tags in PRL, e.g. 1,3,6,15,42")
     parser.add_argument("--timeout", type=int, default=8)
+    parser.add_argument("--debug", action="store_true")
     return parser.parse_args()
 
 
@@ -111,6 +113,8 @@ def main():
         ("requested_addr", offered_ip),
         ("param_req_list", prl),
     ]
+    if args.debug:
+        print("DEBUG_DHCPREQUEST_PRL=" + ",".join(str(tag) for tag in prl))
     if server_identifier is not None:
         request_options.append(("server_id", server_identifier))
     request_options.append("end")
