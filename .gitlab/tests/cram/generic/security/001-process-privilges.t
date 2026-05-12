@@ -1,0 +1,117 @@
+Create R alias:
+
+  $ alias R="${CRAM_REMOTE_COMMAND:-}"
+
+Verify that processes are running with reduced privileges:
+
+  $ alias
+  R='ssh root@192.168.1.1'
+
+Verify that processes are running with reduced privileges:
+
+  $ cat ${TESTDIR}/../../scripts/target/process-privileges.lua | R "lua"
+  procd root:root full
+    -ash root:root full
+    acl-manager tr181_app:acl chown,dac_override,dac_read_search
+    amx-faultmonitor tr181_app:tr181_app dac_override
+    amx-fcgi lighttpd:acl none
+    amx-processmonitor root:root full
+    amxrt:wifi-scheduler root:root full
+    askfirst root:root full
+    beerocks_agent root:root full
+    beerocks_controller root:root full
+    beerocks_fronthaul root:root full
+    beerocks_vendor_message root:root full
+    crond root:root full
+    cthulhu root:root full
+      cthulhu root:root full
+      cthulhu root:root full
+      cthulhu root:root full
+    cwmp_plugin root:root full
+      cwmpd root:root full
+    deviceinfo-manager tr181_app:tr181_app dac_override,dac_read_search,sys_admin,sys_ptrace
+    deviceinfo-system tr181_app:tr181_app dac_override,sys_admin
+    dhcpv4-manager tr181_app:tr181_app dac_override,kill,net_admin,net_bind_service,net_raw,setfcap
+      dnsmasq tr181_app:tr181_app dac_override,kill,net_admin,net_bind_service,net_raw,setfcap
+    dhcpv6s-manager tr181_app:tr181_app dac_override
+    ethernet-manager tr181_app:tr181_app dac_override,net_admin,sys_rawio
+    gmap-client tr181_app:tr181_app dac_override
+    gmap-server tr181_app:tr181_app dac_override
+    hosts-manager tr181_app:tr181_app dac_override
+    ieee1905_transport root:root full
+    ip-manager tr181_app:tr181_app dac_override,net_admin,net_raw
+    lua:amx_monitor_dm root:root full
+    multisettings tr181_app:tr181_app chown,dac_override,dac_read_search
+    netdev-plugin tr181_app:tr181_app net_admin
+    netmodel tr181_app:tr181_app dac_override
+    netmodel-clients tr181_app:tr181_app dac_override,net_admin,net_raw
+    obuspa root:root full
+    odhcpd root:root full
+    oopsmonitor tr181_app:tr181_app dac_override,dac_read_search,fowner
+    packet-interception tr181_app:tr181_app dac_override,net_admin,net_raw
+    pcm-manager tr181_app:tr181_app chown,dac_override
+    prplmesh-dm-mapper root:root full
+    prplmesh-process-manager root:root full
+    reboot-service tr181_app:tr181_app dac_override
+    rlyeh root:root none
+    routing-manager tr181_app:tr181_app dac_override,net_admin,net_raw
+    rpcd root:root full
+    ssh_server root:root full
+      dropbear root:root full
+    time-manager chrony:chrony chown,dac_override,dac_read_search,net_bind_service,setgid,setuid,sys_time
+      chronyd chrony:chrony chown,dac_override,dac_read_search,net_bind_service,setgid,setuid,sys_time
+    timingila root:root none
+    tr181-bridging tr181_app:tr181_app dac_override,net_admin
+    tr181-bulkdata tr181_app:tr181_app chown,dac_override,dac_read_search
+    tr181-button tr181_app:tr181_app chown,dac_override,dac_read_search
+    tr181-captiveportal tr181_app:tr181_app chown,dac_override,dac_read_search
+    tr181-conmon tr181_app:tr181_app net_bind_service,net_raw
+    tr181-conntrack-query tr181_app:tr181_app chown,dac_override,dac_read_search
+    tr181-cpu tr181_app:tr181_app chown,dac_override,dac_read_search
+    tr181-device tr181_app:tr181_app chown,dac_override,dac_read_search,sys_boot
+    tr181-dhcpv4client tr181_app:tr181_app dac_override,kill,net_bind_service,net_raw
+    tr181-dhcpv6client tr181_app:tr181_app dac_override,kill,net_bind_service,net_raw,setfcap
+      odhcp6c tr181_app:tr181_app dac_override,kill,net_bind_service,net_raw,setfcap
+    tr181-dns tr181_app:tr181_app dac_override,fowner,kill,net_bind_service,net_raw,setfcap
+      unbound tr181_app:tr181_app dac_override,fowner,kill,net_bind_service,net_raw,setfcap
+      unbound tr181_app:tr181_app dac_override,fowner,kill,net_bind_service,net_raw,setfcap
+    tr181-dnssd tr181_app:tr181_app dac_override,kill,setfcap
+      umdns tr181_app:tr181_app dac_override,kill,setfcap
+    tr181-dslite tr181_app:tr181_app dac_override,net_admin
+    tr181-dynamicdns tr181_app:tr181_app chown,dac_override,dac_read_search
+    tr181-firewall tr181_app:tr181_app dac_override,net_admin,net_raw,setfcap,sys_module
+    tr181-flashmonitor tr181_app:tr181_app chown,dac_override,dac_read_search
+    tr181-gnimanager tr181_app:tr181_app chown,dac_override,dac_read_search
+    tr181-homeplug tr181_app:tr181_app dac_override,net_raw
+    tr181-ipdiagnostics tr181_app:tr181_app dac_override,kill,net_raw,setgid,setuid
+    tr181-led tr181_app:tr181_app dac_override
+    tr181-logical tr181_app:tr181_app dac_override
+    tr181-mcastd tr181_app:tr181_app dac_override,net_admin,net_raw,setfcap
+    tr181-mqtt tr181_app:tr181_app dac_override
+    tr181-mqttbroker tr181_app:tr181_app dac_override,kill,setfcap
+      mosquitto tr181_app:tr181_app dac_override,kill,setfcap
+    tr181-neighbordiscovery tr181_app:tr181_app dac_override,net_admin,net_raw
+    tr181-pcp tr181_app:tr181_app dac_override
+    tr181-periodicfileupload root:tr181_app none
+    tr181-powerstatus tr181_app:tr181_app dac_override
+    tr181-ppp tr181_app:tr181_app dac_override,net_admin,net_raw,sys_module,sys_rawio
+    tr181-qos tr181_app:tr181_app dac_override,net_admin,net_raw
+    tr181-routeradvertisement tr181_app:tr181_app dac_override,kill,net_raw,setfcap
+      radvd tr181_app:tr181_app dac_override,kill,net_raw,setfcap
+        radvd tr181_app:tr181_app dac_override,kill,net_raw,setfcap
+    tr181-security tr181_app:tr181_app dac_override,dac_read_search
+    tr181-sfp tr181_app:tr181_app dac_override
+    tr181-syslog tr181_app:tr181_app chown,dac_override,dac_read_search,fowner,net_bind_service,net_broadcast,net_raw,syslog
+      syslog-ng tr181_app:tr181_app chown,dac_override,dac_read_search,fowner,net_bind_service,net_broadcast,net_raw,syslog
+    tr181-temperature tr181_app:tr181_app none
+    tr181-upnp tr181_app:tr181_app dac_override,kill,net_admin,net_raw,setfcap
+      miniupnpd tr181_app:tr181_app dac_override,kill,net_admin,net_raw,setfcap
+    tr181-upnpdiscovery tr181_app:tr181_app none
+    tr181-usb tr181_app:tr181_app dac_override
+    tr181-usermanagement tr181_app:tr181_app chown,dac_override,dac_read_search
+    tr181-xpon tr181_app:tr181_app dac_override,net_admin,sys_module
+    ubusd ubus:ubus none
+    urngd root:root full
+    wan-manager tr181_app:tr181_app dac_override
+    wifi-sensing root:root full
+    wld root:root full
