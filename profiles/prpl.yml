@@ -5,6 +5,7 @@ include:
   - prpl_core
   - lcm
   - mgmt
+  - secure_boot_emmc
 
 additional_packages:
   - feed: packages
