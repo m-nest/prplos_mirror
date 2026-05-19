@@ -11,7 +11,7 @@ feeds:
 
   - name: feed_prplos
     uri: https://gitlab.com/prpl-foundation/prplos/feeds/feed-prplos.git
-    revision: dev_FEAT-150_main@010e2f975d435a4d0b277b560a2d5ca4b24069d8
+    revision: dev_FEAT-375@908fb52de4906ba2321c32bc19cf1c96b152e79f
 
 additional_packages:
   - feed: packages
@@ -63,6 +63,7 @@ packages:
   - netmodel-dhcpv4
   - netmodel-dhcpv6
   - netmodel-ethernet
+  - netmodel-gre
   - netmodel-ip
   - netmodel-iprouter
   - netmodel-ipsec
