@@ -188,7 +188,7 @@ Test container installation succeeds when connecting to an mTLS signature server
   [1]
 
 
-Test container installation fails when using valid default CA bundle configuration:
+Test container installation suceeds when using valid default CA bundle configuration:
 
   $ R "${S} && configure_datamodel disable_docker_repo"
   [{"Device.SoftwareModules.Config.Repository.*.":{"Enable":false}}] (glob)
