@@ -7,7 +7,7 @@ feeds:
 
   - name: feed_prplmesh
     uri: https://gitlab.com/prpl-foundation/prplos/feeds/feed-prplmesh.git
-    revision: main@078ed1f506b8fed882b58a458e9f41252dfd3489
+    revision: PPW-1682-add-ft-akm-suites-wpa3-mixed_main@4ac99100b6cf81371b608eb8b7fbc09d5d57da9d
 
   - name: feed_prplos
     uri: https://gitlab.com/prpl-foundation/prplos/feeds/feed-prplos.git
