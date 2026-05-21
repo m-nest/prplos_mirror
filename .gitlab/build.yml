@@ -25,7 +25,15 @@
     - set -o pipefail
     - git config --global --add safe.directory '*'
 
-    - sudo apt-get update && sudo apt-get install --yes --no-install-recommends swig coccinelle
+    - |
+      sudo apt-get update && \
+      sudo apt-get install --yes --no-install-recommends \
+        swig \
+        coccinelle \
+        device-tree-compiler \
+        libbsd-dev \
+        libssl-dev \
+        lzop
 
     - |
       crlf_check_failed=$(rgrep -U $'\x0D' profiles | cut -d: -f1 | sort -u || true)

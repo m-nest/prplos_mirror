@@ -8,7 +8,7 @@ description: Build image for prpl Foundation Freedom board
 feeds:
   - name: feed_qca
     uri: https://gitlab.com/prpl-foundation/prplOS/feed-qca.git
-    revision: latest-24.10/ath13.1@13ae7405b1980124e578c9fd38c3083ad4149df2
+    branch: FEAT-29
 
 packages:
   - ipq95xx
@@ -52,7 +52,6 @@ packages:
   - wifi-helper-scripts
 
 diffconfig: |
-  CONFIG_TARGET_INITRAMFS_COMPRESSION_LZMA=y
   CONFIG_BUSYBOX_CUSTOM=y
   CONFIG_BUSYBOX_CONFIG_I2CSET=y
   CONFIG_PACKAGE_ATH_DEBUG=y
@@ -62,3 +61,5 @@ diffconfig: |
   CONFIG_PACKAGE_libnl-ppe=y
   CONFIG_PACKAGE_kmod-qseecom=m
   CONFIG_BUSYBOX_CONFIG_DEVMEM=y
+  CONFIG_IMAGEGENERATOR_BOARD="qca_ipq95xx_freedom"
+  CONFIG_SAH_LIB_MFG_RO_PART_FILE="/dev/mmcblk0p30"
