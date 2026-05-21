@@ -4,7 +4,7 @@ description: Packages and features for LCM
 feeds:
   - name: feed_lcm
     uri: https://gitlab.com/prpl-foundation/prplos/feeds/feed_lcm.git
-    revision: main@ea723574cb3347dc160c50f6de0cb0759d5bb655
+    revision: main@fa89647e693fd1a032c63f381b74ccb2fe7f0eea
 
 packages:
   - cthulhu
