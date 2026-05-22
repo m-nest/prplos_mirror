@@ -7,11 +7,11 @@ feeds:
 
   - name: feed_prplmesh
     uri: https://gitlab.com/prpl-foundation/prplos/feeds/feed-prplmesh.git
-    revision: main@3c46aedce2ba7ad26443dc4161d30dc3b1a893c3
+    revision: main@3d2f8d80020240cdafa4aaa39d2843900a3bc20f
 
   - name: feed_prplos
     uri: https://gitlab.com/prpl-foundation/prplos/feeds/feed-prplos.git
-    revision: main@7b7c66ff58b9a09fe457be8cd88e8c2792bf763f
+    revision: main@dd0b8de5b55b72b68a884af9e465707225b29ab3
 
 additional_packages:
   - feed: packages
@@ -25,6 +25,7 @@ packages:
   - amx-cli
   - amx-faultmonitor
   - amx-processmonitor
+  - amxb_usp
   - debug-information
   - deviceinfo-manager
   - ethernet-manager
@@ -40,6 +41,7 @@ packages:
   - mod-amxb-ubus
   - mod-ba-cli
   - mod-dhcpv4c
+  - mod-deepstandby-dummy
   - mod-dmext
   - mod-dmstats
   - mod-dns-unbound
@@ -96,6 +98,7 @@ packages:
   - tr181-logical
   - tr181-neighbordiscovery
   - tr181-periodicfileupload
+  - tr181-powermanager
   - tr181-qos
   - tr181-security
   - tr181-syslog
