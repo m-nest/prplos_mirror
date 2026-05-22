@@ -1,0 +1,20 @@
+---
+profiles:
+  - nokia_valyrian
+target: airoha
+subtarget: an7581
+external_target: True
+description: Build image for Airoha / Nokia Valyrian board
+feeds:
+  - name: feed_airoha
+    uri: https://gitlab.com/prpl-foundation/prplos/feeds/feed-airoha
+    revision: main@1c894168d21fd4a7747e265288dbc37b8e825119
+  - name: feed_wifi_mediatek_mt76
+    uri: https://gitlab.com/prpl-foundation/prplos/feeds/feed-wifi-mediatek-mt76
+    revision: main@36e628293e41cb41742bcc8ebba5716051f80c4e
+
+packages:
+  - airoha
+
+diffconfig: |
+  CONFIG_TARGET_INITRAMFS_COMPRESSION_LZMA=y
