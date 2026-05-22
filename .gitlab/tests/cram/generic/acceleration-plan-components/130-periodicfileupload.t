@@ -150,12 +150,13 @@ Check PeriodicFileTransfer over HTTPS:
   $ kill -9 "$servefile_pid"
   $ servefile -u /tmp/130-periodicfileuploads/ -p 8181 --ssl >/dev/null 2>&1 &
   $ servefile_pid="$!"
-  $ sleep 2
+  $ sleep 4
   $ R "openssl s_client -connect \"$SERVER_IP:8181\" -showcerts < /dev/null 2> /dev/null | openssl x509 -outform PEM > /tmp/server-cert.crt"; sleep 1
-  $ R "echo '%populate{object Security{object CABundle{instance add("cram"){parameter Enable=1; parameter Name=cram; parameter CAFileURI=\"/tmp/server-cert.crt\";}}}}' > /etc/amx/tr181-security/defaults.d/01_cram_periodic_transfer.odl" ; sleep 1
+  $ R "echo '%populate{object Security{object CABundle{instance add(){parameter Enable=1; parameter CAFileURI=\"/tmp/server-cert.crt\"; parameter Name=\"cram\";}}}}' > /etc/amx/tr181-security/extensions/01_cram_periodic_transfer.odl" ; sleep 1
   $ R '/etc/init.d/tr181-security restart'; sleep 1
+  $ export CABUNDLEPATH=`R "ba-cli 'protected;Device.Security.CABundle.[Name==\"cram\"].?'" | grep -v '>' | head -1 | sed 's/\.$//'` ; sleep 1
   $ R 'ba-cli "Device.PeriodicFileTransfer.Profile.cram-Profile-1.Protocol=HTTPS"' > /dev/null; sleep 1
-  $ R 'ba-cli "Device.PeriodicFileTransfer.Profile.cram-Profile-1.HTTP.CABundle=Device.Security.CABundle.cram"' > /dev/null; sleep 1
+  $ R "ba-cli \"Device.PeriodicFileTransfer.Profile.cram-Profile-1.HTTP.CABundle=$CABUNDLEPATH\"" > /dev/null; sleep 1
   $ R "ba-cli 'Device.PeriodicFileTransfer.Profile.cram-Profile-1.HTTP.URL=\"https://$SERVER_IP:8181\"'" > /dev/null; sleep 1
   $ R 'ba-cli "Device.PeriodicFileTransfer.Transfer.cram-Transfer-1.ForceTransfer()"' | grep -v '>' ; sleep 1
   Device.PeriodicFileTransfer.Transfer.cram-Transfer-1.ForceTransfer() returned
@@ -169,8 +170,8 @@ Check PeriodicFileTransfer over HTTPS:
 Check PeriodicFileTransfer error code reporting for various failure scenarios:
 
   $ kill -9 "$servefile_pid"
-  $ R 'ba-cli "Device.PeriodicFileTransfer.Profile.cram-Profile-1.Protocol=HTTP"' > /dev/null; sleep 1
-  $ R 'ba-cli "Device.PeriodicFileTransfer.Profile.cram-Profile-1.HTTP.CABundle="' > /dev/null; sleep 1
+  $ R 'ba-cli "Device.PeriodicFileTransfer.Profile.cram-Profile-1.Protocol=HTTP"' >/dev/null ; sleep 1
+  $ R 'ba-cli "Device.PeriodicFileTransfer.Profile.cram-Profile-1.HTTP.CABundle=\"\""' >/dev/null ; sleep 1
   $ R "ba-cli 'Device.PeriodicFileTransfer.Profile.cram-Profile-1.HTTP.URL=\"http://$SERVER_IP:8181\"'" > /dev/null; sleep 1
   $ R 'ba-cli "Device.PeriodicFileTransfer.Transfer.cram-Transfer-1.ForceTransfer()"' | grep -v '>'
   ERROR: call (null) failed with status 1 - unknown error
@@ -183,7 +184,7 @@ Check PeriodicFileTransfer error code reporting for various failure scenarios:
   
   $ servefile -u /tmp/130-periodicfileuploads/ -p 8181 -a prpl:prpl >/dev/null 2>&1 &
   $ servefile_pid="$!"
-  $ sleep 1
+  $ sleep 4
   $ R 'ba-cli "Device.PeriodicFileTransfer.Transfer.cram-Transfer-1.ForceTransfer()"' | grep -v '>'; sleep 1
   ERROR: call (null) failed with status 1 - unknown error
   Device.PeriodicFileTransfer.Transfer.cram-Transfer-1.ForceTransfer() returned
@@ -196,9 +197,9 @@ Check PeriodicFileTransfer error code reporting for various failure scenarios:
   $ kill -9 "$servefile_pid"
   $ servefile -u /tmp/130-periodicfileuploads/ -p 8181 --ssl >/dev/null 2>&1 &
   $ servefile_pid="$!"
-  $ sleep 1
+  $ sleep 4
   $ R 'ba-cli "Device.PeriodicFileTransfer.Profile.cram-Profile-1.Protocol=HTTPS"' > /dev/null; sleep 1
-  $ R "ba-cli 'Device.PeriodicFileTransfer.Profile.cram-Profile-1.HTTP.URL=\"https://$SERVER_IP:8181\"'" > /dev/null; sleep 1
+  $ R 'ba-cli "Device.PeriodicFileTransfer.Profile.cram-Profile-1.HTTP.URL=\"https://$SERVER_IP:8181\""' > /dev/null; sleep 1
   $ R 'ba-cli "Device.PeriodicFileTransfer.Transfer.cram-Transfer-1.ForceTransfer()"' | grep -v '>'; sleep 1
   ERROR: call (null) failed with status 1 - unknown error
   Device.PeriodicFileTransfer.Transfer.cram-Transfer-1.ForceTransfer() returned
@@ -208,14 +209,14 @@ Check PeriodicFileTransfer error code reporting for various failure scenarios:
       }
   ]
   
-
 Cleanup test instances:
 
-  $ R 'rm -rf /etc/amx/tr181-security/defaults.d/01_cram_periodic_transfer.odl'
+  $ R 'rm -rf /etc/amx/tr181-security/extensions/01_cram_periodic_transfer.odl'
   $ R '/etc/init.d/tr181-security restart'
   $ R 'rm /tmp/server-cert.crt'
   $ rm -rf /tmp/130-periodicfileuploads/*
-  $ R 'ba-cli "Device.PeriodicFileTransfer.Transfer.cram-Transfer-1.Enable=0"' > /dev/null; sleep 1
-  $ R 'ba-cli "Device.PeriodicFileTransfer.Transfer.cram-Transfer-1.-"' > /dev/null; sleep 1
-  $ R 'ba-cli "Device.PeriodicFileTransfer.Profile.cram-Profile-1.-"' > /dev/null; sleep 1
-  $ kill -9 "$servefile_pid"
+  $ R 'ba-cli "Device.PeriodicFileTransfer.Transfer.cram-Transfer-1.Enable=0"' > /dev/null
+  $ R 'ba-cli "Device.PeriodicFileTransfer.Transfer.cram-Transfer-1.-"' > /dev/null
+  $ R 'ba-cli "Device.PeriodicFileTransfer.Profile.cram-Profile-1.-"' > /dev/null
+  $ killall -9 servefile
+  $ wait
